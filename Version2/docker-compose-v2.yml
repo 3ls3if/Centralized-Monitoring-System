@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  backend-v2:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: monitoring-backend-v2
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    volumes:
+      # Use a named volume to natively persist the SQLite database securely
+      - monitoring_db_v2:/app/
+      
+  frontend-v2:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: monitoring-frontend-v2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend-v2
+
+volumes:
+  monitoring_db_v2:
